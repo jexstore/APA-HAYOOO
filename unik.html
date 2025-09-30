@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Lock Screen WA 🔥</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #000;
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+      color: white;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 100vh;
+    }
+
+    .lock-screen {
+      text-align: center;
+      padding-top: 30px;
+    }
+
+    .lock-icon {
+      font-size: 24px;
+    }
+
+    .clock {
+      font-size: 80px;
+      font-weight: 600;
+      margin: 10px 0;
+    }
+
+    .notif-container {
+      margin-top: 30px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100px;
+    }
+
+    .notif {
+      background-color: rgba(30, 30, 30, 0.8);
+      border-radius: 20px;
+      padding: 15px;
+      width: 80%;
+      max-width: 400px;
+      text-align: left;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+      animation: fadeIn 0.5s ease-in-out;
+    }
+
+    .notif-title {
+      display: flex;
+      align-items: center;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    .notif-title img {
+      width: 24px;
+      height: 24px;
+      margin-right: 8px;
+    }
+
+    .notif-message {
+      font-size: 18px;
+      line-height: 1.5;
+    }
+
+    .fingerprint-area {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .fingerprint-hint {
+      font-size: 14px;
+      color: #888;
+      margin-bottom: 10px;
+    }
+
+    .fingerprint {
+      width: 60px;
+      height: 60px;
+      border-radius: 12px;
+      background: radial-gradient(circle at center, #444 0%, #222 100%);
+      box-shadow: inset 0 0 10px rgba(255,255,255,0.1), 0 0 10px rgba(255,255,255,0.2);
+      position: relative;
+      cursor: pointer;
+      margin: 0 auto;
+    }
+
+    .fingerprint::before {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 36px;
+      height: 36px;
+      transform: translate(-50%, -50%);
+      background-image: repeating-radial-gradient(circle, transparent 0px, transparent 2px, #666 2px, #666 3px);
+      border-radius: 50%;
+      opacity: 0.6;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .explosion {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      background: radial-gradient(circle, orange, red);
+      border-radius: 50%;
+      animation: explode 2.5s ease-out forwards;
+      opacity: 0.8;
+      transform: scale(1);
+    }
+
+    @keyframes explode {
+      0% {
+        transform: scale(1) translate(0, 0);
+        opacity: 0.8;
+      }
+      50% {
+        transform: scale(2) translate(-3px, 3px);
+      }
+      80% {
+        transform: scale(3.5) translate(3px, -3px);
+      }
+      100% {
+        transform: scale(5) translate(0, 0);
+        opacity: 0;
+      }
+    }
+
+    .emoji {
+      position: absolute;
+      font-size: 60px;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      animation: popIn 0.8s ease-out;
+    }
+
+    .final-message {
+      position: absolute;
+      bottom: 20px;
+      width: 100%;
+      text-align: center;
+      font-size: 16px;
+      color: #aaa;
+      animation: fadeIn 1s ease-in-out;
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="lock-screen" id="lockScreen">
+    <div class="lock-icon">🔒</div>
+    <div class="clock" id="clock">00:00</div>
+
+    <div class="notif-container" id="notifContainer"></div>
+  </div>
+
+  <div class="fingerprint-area">
+    <div class="fingerprint-hint">Tunggu ampe abis, baru pencet</div>
+    <div class="fingerprint" onclick="unlockScreen()"></div>
+  </div>
+
+  <script>
+    // Jam real-time
+    function updateClock() {
+      const now = new Date();
+      const jam = now.getHours().toString().padStart(2, '0');
+      const menit = now.getMinutes().toString().padStart(2, '0');
+      document.getElementById('clock').textContent = `${jam}:${menit}`;
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+
+    // Motivasi satu per satu
+    const motivasi = [
+      "cie lagi dapet yahhhh",
+      "good mood or bad mood",
+      "anjayyyy",
+      "Semangat yah,bentar doang kok dapet nya",
+      "kalo kata aku sih jangan lupa aer anget",
+      "you are not alone coyy",
+      "HAVE FUN TODAY!",
+      "oh ya lu jan pake tws kek",
+      "mati mulu jadinya",
+      "yaudah mangad yahhh"
+    ];
+
+    let index = 0;
+    function tampilNotif() {
+      const container = document.getElementById('notifContainer');
+      container.innerHTML = ''; // hapus notif sebelumnya
+
+      if (index >= motivasi.length) return;
+
+      const notif = document.createElement('div');
+      notif.className = 'notif';
+      notif.innerHTML = `
+        <div class="notif-title">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WA">
+          WhatsApp
+        </div>
+        <div class="notif-message">${motivasi[index]}</div>
+      `;
+      container.appendChild(notif);
+      index++;
+      setTimeout(tampilNotif, 2000);
+    }
+
+    tampilNotif();
+
+    // Tombol unlock
+    function unlockScreen() {
+      document.getElementById('lockScreen').style.display = 'none';
+      document.querySelector('.fingerprint-area').style.display = 'none';
+
+      // Ledakan api smooth
+      for (let i = 0; i < 150; i++) {
+        const fire = document.createElement('div');
+        fire.className = 'explosion';
+        fire.style.top = Math.random() * window.innerHeight + 'px';
+        fire.style.left = Math.random() * window.innerWidth + 'px';
+        document.body.appendChild(fire);
+
+        setTimeout(() => fire.remove(), 2500);
+      }
+
+      // Emoji 🗿
+      const emoji = document.createElement('div');
+      emoji.className = 'emoji';
+      emoji.textContent = '🗿';
+      document.body.appendChild(emoji);
+
+      // Pesan akhir
+      const pesan = document.createElement('div');
+      pesan.className = 'final-message';
+      pesan.textContent = "udah segitu doang oon,\nlanjut belajar sana";
+      document.body.appendChild(pesan);
+    }
+  </script>
+
+</body>
+</html>
